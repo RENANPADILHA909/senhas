@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐐 Gerador de Senhas do Neymar Jr.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Hero / Cabeçalho -->
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-text">🐐 GOAT</span>
+        </div>
+        <div class="hero-icon">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2C7 2 5 4 5 8v8c0 4 2 6 7 6s7-2 7-6V8c0-4-2-6-7-6z" stroke="#f5c518" fill="#1a5e8a" stroke-width="0.8"/>
+            <text x="9" y="18" font-size="14" fill="#f5c518" font-weight="bold" font-family="sans-serif">10</text>
+            <path d="M5 9c2-1 4-1 7-1s5 0 7 1" stroke="#f5c518" stroke-width="1.2"/>
+            <circle cx="8" cy="6" r="0.8" fill="#f5c518"/>
+            <circle cx="16" cy="6" r="0.8" fill="#f5c518"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">Gerador de Senhas <span class="highlight">do Neymar Jr.</span></h1>
+        <p class="hero-sub">Crie senhas <strong>muito loucas</strong> e seguras, tipo craque! 🔥</p>
+        <div class="hero-stats">
+          <span>⚽ 10</span>
+          <span>🇧🇷 Brasil</span>
+          <span>🏆 3x</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Campo da senha gerada -->
+    <section class="card senha-card">
+      <div class="senha-display">
+        <label for="campo-senha" class="sr-only">Senha gerada</label>
+        <input type="text" id="campo-senha" readonly placeholder="⚽••••••••••••">
+        <button id="btn-copiar" class="btn-copy" aria-label="Copiar senha">
+          <span>📋</span> <span class="btn-copy-text">Copiar</span>
+        </button>
+      </div>
+      <div class="senha-dicas">
+        <span>💡 Dica do Ney: inclua números, letras e símbolos!</span>
+      </div>
+    </section>
+
+    <!-- Painel de parâmetros -->
+    <section class="card parametros-card">
+      <h2 class="parametro-titulo">🧩 Personalize sua senha, <span class="neymar-grin">😎</span> Menino Ney</h2>
+
+      <div class="param-grid">
+        <!-- Comprimento -->
+        <div class="param-group">
+          <h4 class="param-label">📏 Número de caracteres</h4>
+          <div class="stepper">
+            <button class="stepper-btn" id="btn-dec" aria-label="Diminuir">−</button>
+            <span class="stepper-value" id="tamanho-texto">12</span>
+            <button class="stepper-btn" id="btn-inc" aria-label="Aumentar">+</button>
+          </div>
+          <div class="tamanho-dica">
+            <span class="tamanho-dica-item" data-tamanho="6">6</span>
+            <span class="tamanho-dica-item" data-tamanho="12">12</span>
+            <span class="tamanho-dica-item" data-tamanho="20">20</span>
+          </div>
+        </div>
+
+        <!-- Checkboxes -->
+        <div class="param-group">
+          <h4 class="param-label">🎯 Características da senha</h4>
+          <div class="checkbox-grid">
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox" id="chk-maius" checked>
+              <span class="checkbox-emoji">🔤</span> Maiúsculas
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox" id="chk-minus">
+              <span class="checkbox-emoji">🔡</span> Minúsculas
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox" id="chk-num">
+              <span class="checkbox-emoji">🔢</span> Números
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox" id="chk-simb">
+              <span class="checkbox-emoji">🔣</span> Símbolos
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox" id="chk-especiais">
+              <span class="checkbox-emoji">✨</span> Especiais
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox" id="chk-sem-ambiguos">
+              <span class="checkbox-emoji">👀</span> Sem ambíguos
+            </label>
+          </div>
+        </div>
+
+        <!-- Força da senha -->
+        <div class="param-group">
+          <h4 class="param-label">💪 Força da senha</h4>
+          <div class="barra-forca">
+            <div class="forca-bar" id="forca-bar"></div>
+          </div>
+          <div class="forca-rotulos">
+            <span>🐣 Fraquinha</span>
+            <span>⚽ Média</span>
+            <span>🐐 Forte</span>
+          </div>
+          <p class="entropia-texto" id="entropia-texto">⏱️ Um computador pode levar dias para descobrir essa senha.</p>
+        </div>
+      </div>
+
+      <!-- Botão gerar -->
+      <button class="btn-gerar" id="btn-gerar">
+        <span>⚽</span> Gerar senha <span>🇧🇷</span>
+      </button>
+
+      <!-- Frase do Neymar -->
+      <div class="neymar-frase">
+        <p>“Agora é <strong>muito louco</strong>, a senha ficou <strong>diferente, estilo Ney</strong>!”</p>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <div class="footer-content">
+        <p><strong>🐐 Gerador de Senhas do Neymar Jr.</strong> • Desenvolvido por <strong>Renan Padilha</strong></p>
+        <p>Projeto para estudo de JavaScript • <span id="ano-atual"></span></p>
+        <div class="footer-links">
+          <a href="#" target="_blank">🐐 GitHub</a> • 
+          <a href="#" target="_blank">⚽ Alura</a> • 
+          <a href="#" target="_blank">🇧🇷 Neymar</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    document.getElementById('ano-atual').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
